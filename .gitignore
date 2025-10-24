@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+*.pyo
+*.pyd
+
+# Virtual environment
+.env
+venv/
+ENV/
+env.bak/
+.env.bak/
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+media/
+logs/
+
+# Redis, Postgres, Docker
+data/
+*.pid
+*.db
+*.sql
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+*.pid
+*.bak
+*.tmp
+docker-compose.override.yml
+
+# Node (nếu có frontend)
+node_modules/
+build/
+dist/
