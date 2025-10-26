@@ -12,12 +12,14 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         fake = Faker()
         # Users
-        users = []
+        # Create users with a default password so they can be used for authentication in tests/dev
         for i in range(100):
             username = f'user{i}'
-            users.append(User(username=username, email=f'{username}@example.com'))
-        User.objects.bulk_create(users, ignore_conflicts=True)
-        self.stdout.write('Created users')
+            email = f'{username}@example.com'
+            # create_user will ignore existing usernames if they already exist
+            if not User.objects.filter(username=username).exists():
+                User.objects.create_user(username=username, email=email, password='password')
+        self.stdout.write('Created users (username=user0..user99 password=password)')
 
         # Categories
         cats = []

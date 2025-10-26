@@ -8,6 +8,7 @@ from store import views as store_views
 router = routers.DefaultRouter()
 router.register(r'products', store_views.ProductViewSet, basename='product')
 router.register(r'categories', store_views.CategoryViewSet, basename='category')
+router.register(r'inventory-logs', store_views.InventoryLogViewSet, basename='inventorylog')
 
 schema_view = get_schema_view(openapi.Info(title='SmartShop API', default_version='v1'), public=True)
 

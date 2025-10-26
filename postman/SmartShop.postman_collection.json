@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "SmartShop API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/products/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "products", ""]
+        }
+      }
+    },
+    {
+      "name": "Purchase",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": null,\n  \"items\": [{\"product_id\": 1, \"quantity\": 1}]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/purchase/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "purchase", ""]
+        }
+      }
+    },
+    {
+      "name": "Restock (admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [{\"product_id\": 1, \"quantity\": 10, \"reason\": \"supplier\"}]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/restock/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "restock", ""]
+        }
+      }
+    }
+  ]
+}
